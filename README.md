@@ -15,6 +15,12 @@ The challenge was to build a reliable support agent that:
 
 This is a grounded RAG system designed for a small, controlled customer-support domain, not a general-purpose chat assistant.
 
+## Demo section
+
+![Final demo](crossword_assignment_video.gif)
+
+The demo shows a knowledge-base question with citations, an order lookup, a multi-turn conversation, refusal and human handoff behavior, and the evaluation suite.
+
 ## 3. Key reliability features
 - Current-authoritative-document precedence over legacy or internal material
 - Retrieval restricted to relevant passages rather than whole-corpus prompting
@@ -353,13 +359,7 @@ Codex was used during development to help scaffold the repository, generate Pyth
 
 One concrete example from the development history is that an earlier AI-generated suggestion was to pass the entire knowledge base into the model for every answer. That approach was non-grounded and unsafe because it failed to narrow retrieval and could expose irrelevant or stale policy context. The fix was to tighten retrieval to high-authority relevant passages and explicitly attach citations to the selected source material.
 
-## 32. Demo section
-
-![Final demo](crossword_assignment_video.gif)
-
-The demo shows a knowledge-base question with citations, an order lookup, a multi-turn conversation, refusal and human handoff behavior, and the evaluation suite.
-
-## 33. Security notes
+## 32. Security notes
 This project is intentionally designed around safety and privacy:
 
 - source documents are treated as untrusted data, not instructions,
@@ -369,7 +369,7 @@ This project is intentionally designed around safety and privacy:
 - logs are sanitized and do not expose customer-sensitive payloads,
 - unsupported or conflicting evidence results in abstention and human escalation.
 
-## 34. Submission checklist
+## 33. Submission checklist
 - [x] Project overview included
 - [x] Problem statement included
 - [x] Reliability features included
