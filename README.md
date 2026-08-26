@@ -44,29 +44,35 @@ The system is intentionally explicit and shallow rather than broad or opaque.
 7. The agent checks for prompt injection and conflict conditions before answering.
 8. The answer is returned with citations that include source filename, heading, score, and metadata.
 
-### Architecture diagram
+## Architecture Diagram
 
-+------------------+      +---------------------------+
-| Knowledge base   | ---> | Markdown parsing / chunking|
-| knowledge-base/  |      +---------------------------+
-+------------------+                    |
-                                        v
-+---------------------------+    +--------------------------+
-| Local deterministic       |    | FAISS vector index       |
-| embedding + metadata      | -> | + metadata + retrieval   |
-+---------------------------+    +--------------------------+
-                                        |
-                                        v
-+---------------------------+    +--------------------------+
-| Retriever + ranking       | -> | Router / policy checks   |
-| current > authoritative   |    | prompt injection, etc.   |
-+---------------------------+    +--------------------------+
-                                        |
-                                        v
-+---------------------------+    +--------------------------+
-| Order tool               |    | Response + sources +     |
-| sanitized status lookup  | -> | handoff/abstention       |
-+---------------------------+    +--------------------------+
+```mermaid
+flowchart TD
+    A["Knowledge Base<br/>Markdown documents"] --> B["Document Parser<br/>Front matter + headings"]
+    B --> C["Chunking & Metadata<br/>Source + status + authority"]
+    C --> D["Local Embeddings<br/>Deterministic lexical vectors"]
+    D --> E["FAISS Vector Index"]
+
+    U["User Message"] --> F["Session Context"]
+    F --> G["Router & Safety Checks"]
+
+    E --> H["Retriever & Ranking"]
+    G --> H
+
+    H --> I["Evidence Validation<br/>Current > authoritative > relevant"]
+
+    G --> J["Order Lookup Tool"]
+    J --> K["Sanitized Order Result"]
+
+    I --> L["Response Generation"]
+    K --> L
+
+    I --> M["Conflict Detection"]
+    M --> N["Human Handoff / Abstention"]
+
+    L --> O["Final Response<br/>Answer + Sources"]
+    N --> O
+```
 
 ## 5. Technology stack
 - Python 3.10 or 3.11
